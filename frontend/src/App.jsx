@@ -7,6 +7,7 @@ import Dashboard from "./pages/Dashboard";
 import Onboarding from "./pages/Onboarding";
 import ScreenTime from "./pages/ScreenTime";
 import Habits from "./pages/Habits";
+import Recommendations from "./pages/Recommendations";
 import "./styles/global.css";
 
 function ProtectedRoute({ children }) {
@@ -63,7 +64,7 @@ function AppRoutes() {
         }
       />
 
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route\n        path="/recommendations"\n        element={\n          <ProtectedRoute>\n            <Recommendations />\n          </ProtectedRoute>\n        }\n      />\n\n      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
