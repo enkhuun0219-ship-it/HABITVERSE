@@ -128,3 +128,13 @@ class HabitCompletionResponse(BaseModel):
     user_id: int
     completion_date: date
     completed_at: datetime
+
+
+class RecommendationResponse(BaseModel):
+    id: str
+    title: str
+    category: str
+    description: str
+    reason: str
+    estimated_minutes: int
+    action: str
