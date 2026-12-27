@@ -1,4 +1,4 @@
-import { TestClient } from "fastapi.testclient"
+from fastapi.testclient import TestClient
 
 from habitverse_api.main import app
 
@@ -18,7 +18,15 @@ def test_recommendations_endpoint_returns_explainable_items():
     assert response.status_code == 200
     assert isinstance(response.json(), list)
     assert response.json()
-    assert {"id", "title", "category", "description", "reason", "estimated_minutes", "action"} <= set(response.json()[0])
+    assert {
+        "id",
+        "title",
+        "category",
+        "description",
+        "reason",
+        "estimated_minutes",
+        "action",
+    } <= set(response.json()[0])
 
 
 def test_recommendations_endpoint_requires_authentication():
