@@ -33,6 +33,17 @@ def build_recommendations(profile, screen_time_entries, habits):
     active habits. It is deterministic and works without an external AI key.
     """
     recommendations = []
+    if profile is None:
+        return [{
+            "id": "balanced-break",
+            "title": "Plan a balanced 15-minute break",
+            "category": "Digital wellbeing",
+            "description": "Step away from your screen and choose a relaxing offline activity.",
+            "reason": "Complete your profile to receive more tailored suggestions.",
+            "estimated_minutes": 15,
+            "action": "Take a mindful break",
+        }]
+
     category_minutes = defaultdict(int)
     for entry in screen_time_entries:
         category_minutes[_category_for_app(entry.app_name)] += entry.duration_minutes
