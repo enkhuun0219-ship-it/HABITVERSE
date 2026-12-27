@@ -7,7 +7,9 @@ from pwdlib import PasswordHash
 password_hash = PasswordHash.recommended()
 
 # Set HABITVERSE_SECRET_KEY in every deployed environment. This fallback is local-development only.
-SECRET_KEY = os.getenv("HABITVERSE_SECRET_KEY", "dev-only-change-this-secret-before-deployment")
+SECRET_KEY = os.getenv(
+    "HABITVERSE_SECRET_KEY", "dev-only-change-this-secret-before-deployment"
+)
 if len(SECRET_KEY) < 32:
     raise RuntimeError("HABITVERSE_SECRET_KEY must contain at least 32 characters")
 
