@@ -19,7 +19,9 @@ export default function ScreenTime() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
-  const today = new Date().toLocaleDateString("en-CA");
+  const [today] = useState(
+    () => new Date().toLocaleDateString("en-CA")
+  );
 
   // Convert API data into frontend format
   const formatEntry = (entry) => ({
@@ -30,30 +32,38 @@ export default function ScreenTime() {
     usageDate: entry.usage_date,
   });
 
-  // Load today's screen time from backend
-  const loadEntries = async () => {
-    try {
-      setLoading(true);
-      setError("");
-
-      const response = await api.get("/screen-time", {
-        params: { usage_date: today },
-      });
-
-      setEntries(response.data.map(formatEntry));
-    } catch (err) {
-      setError(
-        err.response?.data?.detail ||
-          "Could not load screen time records."
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
-
+  // Load today's screen time after the initial render.
   useEffect(() => {
-    loadEntries();
-  }, []);
+    let active = true;
+
+    const fetchEntries = async () => {
+      try {
+        const response = await api.get("/screen-time", {
+          params: { usage_date: today },
+        });
+
+        if (active) {
+          setEntries(response.data.map(formatEntry));
+          setError("");
+        }
+      } catch (err) {
+        if (active) {
+          setError(
+            err.response?.data?.detail ||
+              "Could not load screen time records."
+          );
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+
+    void fetchEntries();
+
+    return () => {
+      active = false;
+    };
+  }, [today]);
 
   const totalMinutes = entries.reduce(
     (total, entry) => total + entry.durationMinutes,

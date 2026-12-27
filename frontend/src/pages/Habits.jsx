@@ -10,12 +10,9 @@ import {
   CalendarDays,
   X,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 
 export default function Habits() {
-  const navigate = useNavigate();
-
   const [habits, setHabits] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -28,20 +25,6 @@ export default function Habits() {
   const [editingId, setEditingId] = useState(null);
   const [streaks, setStreaks] = useState({});
   const [completedIds, setCompletedIds] = useState([]);
-
-  const fetchHabits = async () => {
-    try {
-      setError("");
-      const response = await api.get("/habits");
-      setHabits(response.data);
-    } catch (err) {
-      setError(
-        err.response?.data?.detail || "Could not load your habits."
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const fetchStreak = async (habitId) => {
     try {
@@ -77,7 +60,31 @@ export default function Habits() {
   };
 
   useEffect(() => {
-    fetchHabits();
+    let active = true;
+
+    const loadHabits = async () => {
+      try {
+        const response = await api.get("/habits");
+        if (active) {
+          setHabits(response.data);
+          setError("");
+        }
+      } catch (err) {
+        if (active) {
+          setError(
+            err.response?.data?.detail || "Could not load your habits."
+          );
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+
+    void loadHabits();
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   useEffect(() => {
