@@ -865,3 +865,14 @@ a {
 .screen-time-entry {
   gap: 12px;
 }
+.recommendation-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:20px 0}
+.secondary-button{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;color:#cbe9fd;background:#102443;border:1px solid var(--border);border-radius:10px}
+.secondary-button:disabled{opacity:.6;cursor:wait}
+.recommendation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.recommendation-card h3{margin:12px 0;font-family:'Space Grotesk',sans-serif}
+.recommendation-card>p{color:var(--muted);font-size:13px;line-height:1.7}
+.recommendation-category{display:inline-block;padding:6px 10px;color:#cbe9fd;background:#123b65;border-radius:20px;font-size:11px}
+.recommendation-reason{margin-top:14px}
+.recommendation-meta{display:flex;align-items:center;gap:7px;margin-top:18px;color:var(--aqua);font-size:13px}
+.recommendation-action{display:block;margin-top:12px;color:#cbe9fd;font-size:12px;font-weight:700}
+@media(max-width:700px){.recommendation-grid{grid-template-columns:1fr}.recommendation-toolbar{align-items:flex-start;flex-direction:column}}
