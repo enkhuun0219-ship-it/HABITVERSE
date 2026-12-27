@@ -64,7 +64,16 @@ function AppRoutes() {
         }
       />
 
-      <Route\n        path="/recommendations"\n        element={\n          <ProtectedRoute>\n            <Recommendations />\n          </ProtectedRoute>\n        }\n      />\n\n      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route
+        path="/recommendations"
+        element={
+          <ProtectedRoute>
+            <Recommendations />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
