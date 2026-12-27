@@ -14,7 +14,7 @@ from .schemas import (
     HabitCreate,
     HabitResponse,
     HabitUpdate,
-    ProfileCreate,
+    ProfileCreate,\n    RecommendationResponse,
     ProfileResponse,
     ScreenTimeCreate,
     ScreenTimeResponse,
@@ -23,6 +23,7 @@ from .schemas import (
     UserLogin,
     UserResponse,
 )
+from .recommendation_engine import build_recommendations
 from .security import (
     create_access_token,
     decode_access_token,
@@ -519,3 +520,35 @@ def get_habit_streak(
             max(completed_dates).isoformat() if completed_dates else None
         ),
     }
+
+
+# Personalized, explainable recommendations
+@app.get(
+    "/recommendations",
+    response_model=list[RecommendationResponse],
+)
+def get_recommendations(
+    current_user: models.User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    profile = (
+        db.query(models.Profile)
+        .filter(models.Profile.user_id == current_user.id)
+        .first()
+    )
+    screen_time_entries = (
+        db.query(models.ScreenTimeEntry)
+        .filter(models.ScreenTimeEntry.user_id == current_user.id)
+        .order_by(models.ScreenTimeEntry.usage_date.desc())
+        .limit(100)
+        .all()
+    )
+    habits = (
+        db.query(models.Habit)
+        .filter(
+            models.Habit.user_id == current_user.id,
+            models.Habit.is_active.is_(True),
+        )
+        .all()
+    )
+    return build_recommendations(profile, screen_time_entries, habits)
