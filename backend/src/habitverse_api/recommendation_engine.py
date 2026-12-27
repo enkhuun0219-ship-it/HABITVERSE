@@ -41,7 +41,6 @@ def build_recommendations(profile, screen_time_entries, habits):
     video_minutes = category_minutes["video"]
     interests = {str(item).casefold() for item in (getattr(profile, "interests", None) or [])}
     goals = {str(item).casefold() for item in (getattr(profile, "goals", None) or [])}
-    habit_names = {habit.name.casefold() for habit in habits}
 
     if social_minutes >= 60:
         recommendations.append({
