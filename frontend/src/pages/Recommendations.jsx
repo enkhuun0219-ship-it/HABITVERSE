@@ -20,7 +20,7 @@ export default function Recommendations() {
       setLoading(false);
     }
   };
-n
+
   useEffect(() => { load(); }, []);
 
   return (
