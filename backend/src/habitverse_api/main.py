@@ -1,3 +1,4 @@
+import os
 from datetime import date, timedelta
 
 import jwt
@@ -15,8 +16,8 @@ from .schemas import (
     HabitResponse,
     HabitUpdate,
     ProfileCreate,
-    RecommendationResponse,
     ProfileResponse,
+    RecommendationResponse,
     ScreenTimeCreate,
     ScreenTimeResponse,
     TokenResponse,
@@ -45,10 +46,7 @@ app = FastAPI(
 # CORS configuration
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-    ],
+    allow_origins=[origin.strip() for origin in os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if origin.strip()],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -539,9 +537,12 @@ def get_recommendations(
     )
     screen_time_entries = (
         db.query(models.ScreenTimeEntry)
-        .filter(models.ScreenTimeEntry.user_id == current_user.id)
+        .filter(
+            models.ScreenTimeEntry.user_id == current_user.id,
+            models.ScreenTimeEntry.usage_date >= date.today() - timedelta(days=6),
+        )
         .order_by(models.ScreenTimeEntry.usage_date.desc())
-        .limit(100)
+        .limit(500)
         .all()
     )
     habits = (
