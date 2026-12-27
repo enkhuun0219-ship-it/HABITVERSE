@@ -247,7 +247,7 @@ export default function Dashboard() {
             ◎ My Habits
           </a>
 
-          <a className="nav-link">✧ Recommendations</a>
+          <a className="nav-link" href="/recommendations" onClick={(e) => { e.preventDefault(); navigate("/recommendations"); }}>✧ Recommendations</a>
 
           <a
             className="nav-link"
